@@ -3,186 +3,704 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <title>Krinal Khakharia | Portfolio</title>
+    <meta name="description" content="Portfolio of Krinal Khakharia — Computing Science Student at Thompson Rivers University, VP of TRUSU Data Science Club, Web Developer & Data Enthusiast.">
+    <meta name="portfolio-api-url" content="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <script src="script.js"></script>
-    
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="header">
-        <a href="#" class="logo">Portfolio</a>
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Skills</a>
-            <a href="#education">Education</a>
-            <a href="#certificates">Certificates</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#contact">Contact</a>
+    <!-- Page Loader -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+        <div class="loader-ring">
+            <span>KK</span>
+        </div>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <!-- Interactive Background & Cursor Effects -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <a href="#home" class="logo">
+            <span class="logo-bracket">&lt;</span>Krinal<span class="logo-accent">.dev</span><span class="logo-bracket">/&gt;</span>
+        </a>
+        <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+            <a href="#home" class="active" style="--i:1">Home</a>
+            <a href="#about" style="--i:2">About</a>
+            <a href="#skills" style="--i:3">Skills</a>
+            <a href="#journey" style="--i:4">Journey</a>
+            <a href="#research" style="--i:5">Research &amp; Certs</a>
+            <a href="#portfolio" style="--i:6">Projects</a>
+            <a href="#contact" style="--i:7">Contact</a>
         </nav>
-        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i class='bx bx-menu'></i>
+        </button>
     </header>
-    
 
-    <section class="home">
+    <!-- Hero Section (Photo Removed -> Replaced with Animated Code Terminal & Orbit) -->
+    <section class="home" id="home">
+        <div class="hero-orb orb-1" aria-hidden="true"></div>
+        <div class="hero-orb orb-2" aria-hidden="true"></div>
+
         <div class="home-content">
-            <h3>Hello, It's Me</h3>
-            <h1>Krinal Khakharia</h1>
-            <h3>And I'm a <span class="text"></span></h3>
-            <p>A passionate Computing Science student at Thompson Rivers University. <br>
-            Let's create something impactful together!
+            <div class="status-pill reveal-hero" style="--d:0.1s">
+                <span class="pulse-dot"></span>
+                Open to Co-op &amp; Summer Opportunities · Kamloops, BC
+            </div>
+
+            <h3 class="reveal-hero" style="--d:0.25s">Hello, It's Me</h3>
+            <h1 class="reveal-hero gradient-text" style="--d:0.4s">Krinal Khakharia</h1>
+            <h3 class="reveal-hero typing-line" style="--d:0.55s">And I'm a <span class="text"></span></h3>
+
+            <p class="reveal-hero" style="--d:0.7s">
+                Computing Science student at <strong>Thompson Rivers University</strong> &amp;
+                <strong>Vice President of the TRUSU Data Science Club</strong>. I build responsive web apps,
+                write tested code, and turn complex data into clear, interactive visuals.
             </p>
-            <div class="home-sci">
-                <a href="#" style="--i:7"><i class='bx bxl-facebook'></i></a>
-                <a href="#" style="--i:8"><i class='bx bxl-instagram'></i></a>
-                <a href="#" style="--i:9"><i class='bx bxl-linkedin'></i></a>
-                <a href="#" style="--i:10"><i class='bx bxl-github'></i></a>
+
+            <div class="home-sci reveal-hero" style="--d:0.85s">
+                <a href="https://github.com/krinall12" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub (@krinall12)" style="--i:1"><i class='bx bxl-github'></i></a>
+                <a href="https://www.linkedin.com/in/krinal-khakharia/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" style="--i:2"><i class='bx bxl-linkedin'></i></a>
+                <a href="mailto:khakhariakrinal1255@gmail.com" aria-label="Send Email" title="Email Me" style="--i:3"><i class='bx bx-envelope'></i></a>
+                <a href="#portfolio" aria-label="View Projects" title="Explore Projects" style="--i:4"><i class='bx bx-code-alt'></i></a>
             </div>
-            <a href="#about" class="btn-box">More About Me</a>
+
+            <div class="hero-actions reveal-hero" style="--d:1s">
+                <a href="#portfolio" class="btn-box magnetic">Explore My Work <i class='bx bx-right-arrow-alt'></i></a>
+                <a href="#contact" class="btn-outline magnetic">Let's Connect</a>
+            </div>
         </div>
-        <div class="home-img">
-            <img src="profile pic.jpg" alt="Profile Picture">
+
+        <!-- Animated Interactive Terminal & Orbit Graphic (No Photo) -->
+        <div class="hero-visual reveal-hero" style="--d:0.6s">
+            <div class="orbit-ring ring-outer" aria-hidden="true">
+                <span class="orbit-icon" style="--angle:0deg"><i class='bx bxl-html5'></i></span>
+                <span class="orbit-icon" style="--angle:60deg"><i class='bx bxl-css3'></i></span>
+                <span class="orbit-icon" style="--angle:120deg"><i class='bx bxl-javascript'></i></span>
+                <span class="orbit-icon" style="--angle:180deg"><i class='bx bxl-nodejs'></i></span>
+                <span class="orbit-icon" style="--angle:240deg"><i class='bx bxl-java'></i></span>
+                <span class="orbit-icon" style="--angle:300deg"><i class='bx bxl-python'></i></span>
+            </div>
+
+            <div class="terminal-card tilt-card" data-tilt>
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="terminal-title">krinal@tru-cs ~ profile.json</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="term-line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+                    <div class="term-output">Krinal Khakharia · B.Sc. Computing Science (2028)</div>
+                    <div class="term-line"><span class="prompt">$</span> <span class="cmd">cat roles.txt</span></div>
+                    <div class="term-output highlight">VP @ TRUSU Data Science Club (5–6 workshops/sem)</div>
+                    <div class="term-line"><span class="prompt">$</span> <span class="cmd">ls focus_areas/</span></div>
+                    <div class="term-output">web-dev/  data-bi/  testing-tdd/  cybersecurity/</div>
+                    <div class="term-line"><span class="prompt">$</span> <span class="cmd">echo $MOTTO</span></div>
+                    <div class="term-output">"Break, debug step-by-step, ship reliable code."<span class="term-cursor">_</span></div>
+                </div>
+            </div>
         </div>
+
+        <a href="#about" class="scroll-down" aria-label="Scroll to About section">
+            <span class="mouse"><span class="wheel"></span></span>
+            <span class="scroll-text">Scroll</span>
+        </a>
     </section>
 
+    <!-- Infinite Tech Stack Marquee -->
+    <div class="marquee-strip" aria-label="Technology Stack">
+        <div class="marquee-track">
+            <span><i class='bx bxl-html5'></i> HTML5</span>
+            <span><i class='bx bxl-css3'></i> CSS3</span>
+            <span><i class='bx bxl-javascript'></i> JavaScript</span>
+            <span><i class='bx bxl-nodejs'></i> Node.js</span>
+            <span><i class='bx bxl-python'></i> Python</span>
+            <span><i class='bx bxl-java'></i> Java 21</span>
+            <span><i class='bx bxs-data'></i> MySQL</span>
+            <span><i class='bx bx-bar-chart-alt-2'></i> Power BI &amp; DAX</span>
+            <span><i class='bx bx-check-shield'></i> JUnit 5 &amp; Maven</span>
+            <span><i class='bx bxl-git'></i> Git &amp; GitHub</span>
+            <span><i class='bx bx-server'></i> REST APIs</span>
+            <span><i class='bx bx-palette'></i> Adobe Illustrator</span>
+            <!-- Duplicate for seamless loop -->
+            <span><i class='bx bxl-html5'></i> HTML5</span>
+            <span><i class='bx bxl-css3'></i> CSS3</span>
+            <span><i class='bx bxl-javascript'></i> JavaScript</span>
+            <span><i class='bx bxl-nodejs'></i> Node.js</span>
+            <span><i class='bx bxl-python'></i> Python</span>
+            <span><i class='bx bxl-java'></i> Java 21</span>
+            <span><i class='bx bxs-data'></i> MySQL</span>
+            <span><i class='bx bx-bar-chart-alt-2'></i> Power BI &amp; DAX</span>
+            <span><i class='bx bx-check-shield'></i> JUnit 5 &amp; Maven</span>
+            <span><i class='bx bxl-git'></i> Git &amp; GitHub</span>
+            <span><i class='bx bx-server'></i> REST APIs</span>
+            <span><i class='bx bx-palette'></i> Adobe Illustrator</span>
+        </div>
+    </div>
+
+    <!-- About Section (Photo Removed -> Replaced with Animated Impact Matrix & Story) -->
     <section class="about" id="about">
-        <div class="about-img">
-            <img src="profile pic.jpg" alt="Profile Picture">
+        <div class="about-visual reveal-left">
+            <div class="stats-grid">
+                <div class="stat-card tilt-card" data-tilt>
+                    <i class='bx bx-trophy'></i>
+                    <h3><span class="counter" data-target="875">0</span>+</h3>
+                    <p>F1 Races Modeled in Power BI</p>
+                </div>
+                <div class="stat-card tilt-card" data-tilt>
+                    <i class='bx bx-group'></i>
+                    <h3><span class="counter" data-target="6">0</span>+</h3>
+                    <p>Campus Workshops Led / Sem</p>
+                </div>
+                <div class="stat-card tilt-card" data-tilt>
+                    <i class='bx bx-code-curly'></i>
+                    <h3><span class="counter" data-target="12">0</span>+</h3>
+                    <p>TDD Features &amp; JUnit Suites</p>
+                </div>
+                <div class="stat-card tilt-card" data-tilt>
+                    <i class='bx bx-calendar-star'></i>
+                    <h3><span class="counter" data-target="2028">0</span></h3>
+                    <p>Expected B.Sc. Graduation</p>
+                </div>
+            </div>
+
+            <div class="story-card tilt-card" data-tilt>
+                <div class="story-header">
+                    <i class='bx bx-git-branch'></i>
+                    <span>commit_history.log</span>
+                </div>
+                <ul class="story-steps">
+                    <li><span class="year-badge">2023</span> Started Computing Science at TRU &amp; fell in love with debugging.</li>
+                    <li><span class="year-badge">Web</span> Hand-coded responsive sites (Portfolio &amp; Tripmate) from scratch.</li>
+                    <li><span class="year-badge">TDD</span> Mastered Java 21, JUnit 5 &amp; Maven so code can be trusted.</li>
+                    <li><span class="year-badge">Data</span> Turned 74 years of Formula 1 data into an interactive Power BI report.</li>
+                    <li><span class="year-badge">2025</span> Elected Vice President of the TRUSU Data Science Club.</li>
+                </ul>
+            </div>
         </div>
-        <div class="about-text">
+
+        <div class="about-text reveal-right">
+            <span class="section-tag">WHO I AM</span>
             <h2>About <span>Me</span></h2>
-            <h4>Frontend Web Developer!</h4>
-            <p>I am a second-year Computing Science student at Thompson Rivers University, 
-                passionate about technology and continuous learning. Proficient in HTML, CSS, 
-                JavaScript, Python, and Django, I create responsive web designs and scalable 
-                applications. With a strong grasp of data structures and algorithms, 
-                I focus on writing efficient code and look forward to gaining real-world experience.</p>
-            <a href="#services" class="btn-box">My Skills</a>
+            <h4>Developer, Data Analyst &amp; Campus Tech Leader</h4>
+            <p>
+                I'm a Computing Science student at <strong>Thompson Rivers University</strong> in Kamloops, BC, and
+                <strong>Vice President of the TRUSU Data Science Club</strong>, where I lead 5–6 workshops and campus initiatives
+                every semester alongside a 5–7 person team.
+            </p>
+            <p>
+                I enjoy building responsive full-stack websites, applying test-driven development, debugging tricky issues
+                step by step, and transforming raw datasets into clear visual stories. Right now I'm focused on
+                <strong>web development, cybersecurity, and technical analyst roles</strong> for an upcoming co-op.
+            </p>
+            <div class="about-pills">
+                <span><i class='bx bx-map'></i> Kamloops, BC</span>
+                <span><i class='bx bx-shield-quarter'></i> Cybersecurity Interest</span>
+                <span><i class='bx bx-line-chart'></i> Power BI &amp; SQL</span>
+                <span><i class='bx bx-test-tube'></i> JUnit 5 &amp; TDD</span>
+            </div>
+            <a href="#skills" class="btn-box magnetic">Explore My Skills <i class='bx bx-down-arrow-alt'></i></a>
         </div>
     </section>
 
-    <section class="services" id="services">
+    <!-- Skills Section -->
+    <section class="services" id="skills">
         <div class="container">
-            <h1 class="sub-title">My <span>Skills</span></h1>
+            <div class="section-heading reveal-up">
+                <span class="section-tag">CAPABILITIES</span>
+                <h1 class="sub-title">My <span>Skills</span></h1>
+            </div>
+
             <div class="services-list">
-                <div>
-                    <i class='bx bx-code' style="color: #00eeff;"></i>
+                <div class="skill-card tilt-card reveal-up" style="--delay:0.1s" data-tilt>
+                    <div class="card-glow"></div>
+                    <i class='bx bx-code-block'></i>
                     <h2>Web Development</h2>
-                    <p>I create responsive and user-friendly websites using modern technologies like HTML, CSS, JavaScript, and frameworks like Django.</p>
+                    <p>Crafting responsive, animated, and accessible websites with HTML5, CSS3, JavaScript, Node.js, REST APIs, Python, and Django.</p>
+                    <div class="skill-bars">
+                        <div class="bar-item">
+                            <div class="bar-label"><span>HTML / CSS / Responsive UI</span><span>92%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="92%"></div></div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label"><span>JavaScript &amp; Node.js</span><span>85%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <i class='bx bx-crop' style="color: #00eeff;"></i>
-                    <h2>Adobe Illustrator</h2>
-                    <p>I design logos, illustrations, icons, and digital artwork with precision and scalability with a powerful vector graphics software.</p>
+
+                <div class="skill-card tilt-card reveal-up" style="--delay:0.25s" data-tilt>
+                    <div class="card-glow"></div>
+                    <i class='bx bx-bar-chart-square'></i>
+                    <h2>Data &amp; Analytics</h2>
+                    <p>Transforming multi-decade datasets into interactive insights using MySQL, JSON, Database Design, Power BI, DAX, and Power Query.</p>
+                    <div class="skill-bars">
+                        <div class="bar-item">
+                            <div class="bar-label"><span>Power BI / DAX / Power Query</span><span>88%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="88%"></div></div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label"><span>MySQL &amp; Database Design</span><span>84%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="84%"></div></div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <i class='bx bxl-apple' style="color: #00eeff;"></i>
-                    <h2>App Development</h2>
-                    <p>I develop cross-platform mobile applications using frameworks like Android Studio.</p>
+
+                <div class="skill-card tilt-card reveal-up" style="--delay:0.4s" data-tilt>
+                    <div class="card-glow"></div>
+                    <i class='bx bx-check-shield'></i>
+                    <h2>Testing &amp; Engineering</h2>
+                    <p>Writing maintainable, regression-proof software with Java 21, JUnit 5, Maven, JaCoCo, Git/GitHub workflows, and Android Studio.</p>
+                    <div class="skill-bars">
+                        <div class="bar-item">
+                            <div class="bar-label"><span>Java &amp; JUnit 5 TDD</span><span>86%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="86%"></div></div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label"><span>Git / Debugging / Docs</span><span>90%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="90%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card tilt-card reveal-up" style="--delay:0.55s" data-tilt>
+                    <div class="card-glow"></div>
+                    <i class='bx bx-crop'></i>
+                    <h2>Design &amp; Mobile</h2>
+                    <p>Designing scalable vector graphics, icons, and logos in Adobe Illustrator alongside cross-platform mobile experiences in Android Studio.</p>
+                    <div class="skill-bars">
+                        <div class="bar-item">
+                            <div class="bar-label"><span>Adobe Illustrator</span><span>82%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="82%"></div></div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label"><span>Android Studio (Java)</span><span>78%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="78%"></div></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Education Section -->
-    <section class="education" id="education">
-    <div class="container">
-        <h1 class="sub-title">My <span>Education</span></h1>
-        <div class="education-list">
-            <div>
-                <i class='bx bxs-graduation' style="color: #00eeff;"></i>
-                <h2>2023 - 2028</h2>
-                <h3>Thompson Rivers University</h3>
-                <p>Bachelor of Computing Science</p>
+    <!-- Education & Leadership Timeline -->
+    <section class="education" id="journey">
+        <div class="container">
+            <div class="section-heading reveal-up">
+                <span class="section-tag">BACKGROUND</span>
+                <h1 class="sub-title">Education &amp; <span>Leadership</span></h1>
             </div>
-            <div>
-                <i class='bx bxs-school' style="color: #00eeff;"></i>
-                <h2>2021 - 2023</h2>
-                <h3>P & B Higher Secondary School</h3>
-                <p>Major in Maths, Chemistry, and Physics</p>
+
+            <div class="timeline">
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card tilt-card" data-tilt>
+                        <span class="timeline-date">Sept 2025 – Present</span>
+                        <h3><i class='bx bxs-star'></i> Vice President — TRUSU Data Science Club</h3>
+                        <h4>Thompson Rivers University · Kamloops, BC</h4>
+                        <p>Leading 5–6 hands-on technical workshops and campus initiatives per semester with a 5–7 member executive team, fostering data science and coding skills across campus.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card tilt-card" data-tilt>
+                        <span class="timeline-date">2023 – April 2028 (Expected)</span>
+                        <h3><i class='bx bxs-graduation'></i> Bachelor of Computing Science</h3>
+                        <h4>Thompson Rivers University · Kamloops, BC</h4>
+                        <p>Coursework and hands-on focus across Data Structures &amp; Algorithms, Software Engineering, Test-Driven Development, Web Development, Databases, and Cybersecurity.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card tilt-card" data-tilt>
+                        <span class="timeline-date">2021 – 2023</span>
+                        <h3><i class='bx bxs-school'></i> Higher Secondary Education</h3>
+                        <h4>P &amp; B Higher Secondary School</h4>
+                        <p>Major in Mathematics, Chemistry, and Physics—building a strong analytical and quantitative foundation for computing science.</p>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
     </section>
 
-    <!-- Certificates Section -->
-    <section class="certificates" id="certificates">
-    <div class="container">
-        <h1 class="sub-title">My <span>Certificates</span></h1>
-        <div class="certificates-list">
-            <div>
-                <i class='bx bxs-certification' style="color: #00eeff;"></i>
-                <h2>Data Science Zero to Hero Sessions</h2>
-                <p>Completed an intensive data science training program covering data analysis, machine learning, and data visualization.</p>
+    <!-- Research & Certificates Section -->
+    <section class="certificates" id="research">
+        <div class="container">
+            <div class="section-heading reveal-up">
+                <span class="section-tag">CREDENTIAL &amp; IMPACT</span>
+                <h1 class="sub-title">Research &amp; <span>Certificates</span></h1>
             </div>
-            <div>
-                <i class='bx bxs-certification' style="color: #00eeff;"></i>
-                <h2>NVIDIA Fundamentals of Deep Learning</h2>
-                <p>Learned the fundamentals of deep learning, including neural networks, convolutional networks, and recurrent networks.</p>
+
+            <div class="certificates-list">
+                <div class="cert-card tilt-card reveal-up" style="--delay:0.1s" data-tilt>
+                    <div class="cert-badge">Hand-Drawn Artifact · UN SDG 5</div>
+                    <i class='bx bx-pen'></i>
+                    <h2>Gender Bias in Hiring AI</h2>
+                    <p><em>"Same Resume. Lower Score."</em> — Featured LinkedIn hand-drawn case file with Khusmeet Kaur Bade linking computing science &amp; cultural theory, proposing the <strong>F.A.I.R. framework</strong> and <strong>Swap Test</strong>.</p>
+                    <a href="https://drive.google.com/file/d/1GTACnFs9PIzdPhhyfGYlF837pysh11xu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card-link">
+                        Open Hand-Drawn Artifact <i class='bx bx-link-external'></i>
+                    </a>
+                </div>
+
+                <div class="cert-card tilt-card reveal-up" style="--delay:0.25s" data-tilt>
+                    <div class="cert-badge">Course Research</div>
+                    <i class='bx bx-bot'></i>
+                    <h2>AI in Software Engineering</h2>
+                    <p>Research paper and experimental implementation studying how AI-assisted code generation interacts with incremental TDD vs. bulk requirements in Java 21.</p>
+                    <a href="https://github.com/krinall12/TemperatureConverterProject" target="_blank" rel="noopener noreferrer" class="card-link">
+                        Inspect Experiment Repo <i class='bx bx-link-external'></i>
+                    </a>
+                </div>
+
+                <div class="cert-card tilt-card reveal-up" style="--delay:0.4s" data-tilt>
+                    <div class="cert-badge">Certification</div>
+                    <i class='bx bxs-certification'></i>
+                    <h2>NVIDIA Fundamentals of Deep Learning</h2>
+                    <p>Certified by NVIDIA Deep Learning Institute in neural networks, convolutional neural networks (CNNs), and training deep learning models.</p>
+                </div>
+
+                <div class="cert-card tilt-card reveal-up" style="--delay:0.55s" data-tilt>
+                    <div class="cert-badge">Training</div>
+                    <i class='bx bx-analyse'></i>
+                    <h2>Data Science Zero to Hero</h2>
+                    <p>Completed intensive data science training covering exploratory data analysis, machine learning fundamentals, and visual storytelling.</p>
+                </div>
             </div>
         </div>
-    </div>
     </section>
 
+    <!-- Portfolio / Projects Section -->
     <section class="portfolio" id="portfolio">
         <div class="container">
-            <h1 class="sub-title">My <span>Portfolio</span></h1>
+            <div class="section-heading reveal-up">
+                <span class="section-tag">FEATURED WORK</span>
+                <h1 class="sub-title">My <span>Projects</span></h1>
+            </div>
+
+            <div class="filter-tabs reveal-up" role="tablist" aria-label="Filter projects">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="research">Research</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="data">Data &amp; Testing</button>
+                <button class="filter-btn" data-filter="mobile">Mobile &amp; Design</button>
+            </div>
+
             <div class="portfolio-list">
-                <div class="project">
-                    <img src="travel-agency.webp" alt="Travel Agency Website">
-                    <div class="layer">
-                        <h3>Travel Agency Website</h3>
-                        <p>Developed a front-end website for a travel agency using HTML, CSS, and JavaScript. 
-                            Implemented multimedia elements, image maps, navigation menus, and forms to enhance user experience.</p>
+                <!-- Project 1: Hand-Drawn Research Artifact -->
+                <article class="project tilt-card reveal-up" data-category="research" data-tilt>
+                    <div class="project-art art-research">
+                        <div class="art-grid"></div>
+                        <div class="art-window">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="win-title">fair-swap-test.sketch</span>
+                        </div>
+                        <div class="sketch-stage">
+                            <div class="sketch-cards">
+                                <div class="sketch-resume">
+                                    <span class="sk-tag">CV #1</span>
+                                    <div class="sk-line w-80"></div>
+                                    <div class="sk-line w-60"></div>
+                                    <span class="sk-score high">89%</span>
+                                </div>
+                                <div class="swap-arrows" aria-hidden="true">
+                                    <i class='bx bx-transfer-alt'></i>
+                                </div>
+                                <div class="sketch-resume">
+                                    <span class="sk-tag">CV #2</span>
+                                    <div class="sk-line w-80"></div>
+                                    <div class="sk-line w-60"></div>
+                                    <span class="sk-score low">71%</span>
+                                </div>
+                            </div>
+                            <div class="fair-pills">
+                                <span>F</span><span>A</span><span>I</span><span>R</span>
+                                <em>Same Resume. Lower Score.</em>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="project">
-                    <img src="portfolio-website.webp" alt="Responsive Portfolio Website">
+                    <div class="project-tag">Research · Hand-Drawn Artifact</div>
                     <div class="layer">
-                        <h3>Responsive Portfolio Website</h3>
-                        <p>Built a personal portfolio website using HTML, CSS, and JavaScript to showcase projects and skills. 
-                            Implemented a responsive design using media queries and Flexbox/Grid for optimal viewing on different devices.</p>
+                        <h3>Gender Bias in Hiring AI (Hand-Drawn)</h3>
+                        <p>Hand-drawn visual case file ("Same Resume. Lower Score.") with Khusmeet Kaur Bade introducing the F.A.I.R. framework &amp; Swap Test for UN SDG 5.</p>
+                        <div class="layer-links">
+                            <a href="https://drive.google.com/file/d/1GTACnFs9PIzdPhhyfGYlF837pysh11xu/view?usp=sharing" target="_blank" rel="noopener noreferrer" title="Open Hand-Drawn Artifact" aria-label="Open Hand-Drawn Research Artifact"><i class='bx bx-file'></i></a>
+                            <a href="https://www.linkedin.com/in/krinal-khakharia/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="View on LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                        </div>
                     </div>
-                </div>
-                <div class="project">
-                    <img src="currency-converter.webp" alt="Currency Converter Mobile App">
+                </article>
+
+                <!-- Project 2: Tripmate -->
+                <article class="project tilt-card reveal-up" data-category="web" data-tilt>
+                    <div class="project-art art-travel">
+                        <div class="art-grid"></div>
+                        <div class="art-window">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="win-title">tripmate-website/index.html</span>
+                        </div>
+                        <div class="travel-stage">
+                            <svg class="route-svg" viewBox="0 0 260 110" aria-hidden="true">
+                                <path class="route-arc" d="M25,82 Q130,8 235,68" fill="none" stroke="url(#tripGrad)" stroke-width="2.5" stroke-dasharray="6 5" />
+                                <defs>
+                                    <linearGradient id="tripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#00eeff" />
+                                        <stop offset="100%" stop-color="#2ef2b8" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="25" cy="82" r="5" fill="#00eeff" />
+                                <circle cx="235" cy="68" r="5" fill="#2ef2b8" />
+                            </svg>
+                            <div class="travel-chips">
+                                <span><i class='bx bx-map-pin'></i> Destinations</span>
+                                <span><i class='bx bxs-plane-take-off'></i> Packages</span>
+                                <span><i class='bx bx-compass'></i> Multi-Page</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-tag">HTML · CSS · JS</div>
+                    <div class="layer">
+                        <h3>Tripmate Travel Agency</h3>
+                        <p>Multi-page travel site hand-coded with HTML, CSS, and JavaScript featuring responsive layouts, interactive navigation, and multimedia galleries.</p>
+                        <div class="layer-links">
+                            <a href="https://krinall12.github.io/Tripmate-website/" target="_blank" rel="noopener noreferrer" title="Live Site" aria-label="Tripmate Live Site"><i class='bx bx-link-external'></i></a>
+                            <a href="https://github.com/krinall12/Tripmate-website" target="_blank" rel="noopener noreferrer" title="GitHub Code" aria-label="Tripmate GitHub Repository"><i class='bx bxl-github'></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Formula 1 Dashboard -->
+                <article class="project tilt-card reveal-up" data-category="data" data-tilt>
+                    <div class="project-art art-f1">
+                        <div class="art-grid"></div>
+                        <div class="art-window">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="win-title">f1-championship.pbix</span>
+                        </div>
+                        <div class="f1-chart">
+                            <div class="f1-bars">
+                                <span style="--h:55%"></span>
+                                <span style="--h:82%"></span>
+                                <span style="--h:68%"></span>
+                                <span style="--h:94%"></span>
+                                <span style="--h:76%"></span>
+                            </div>
+                            <div class="f1-label">875 RACES · 861 DRIVERS · 74 YRS</div>
+                        </div>
+                    </div>
+                    <div class="project-tag">Power BI · DAX · Power Query</div>
+                    <div class="layer">
+                        <h3>Formula 1 World Championship BI</h3>
+                        <p>Interactive Power BI dashboard analyzing 875 races, 861 drivers, 212 constructors, and 74 years of F1 telemetry with custom DAX measures.</p>
+                        <div class="layer-links">
+                            <a href="https://drive.google.com/file/d/1d_zyVDHOXiQYKXvW5E1eOUQk7lNqR4bn/view?usp=sharing" target="_blank" rel="noopener noreferrer" title="Dashboard PDF" aria-label="View F1 Dashboard PDF"><i class='bx bx-file'></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: Temperature Converter & TDD Suite -->
+                <article class="project tilt-card reveal-up" data-category="data research" data-tilt>
+                    <div class="project-art art-tdd">
+                        <div class="art-grid"></div>
+                        <div class="art-window">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="win-title">TemperatureConverterTest.java</span>
+                        </div>
+                        <div class="tdd-badge">
+                            <span class="tdd-pass"><i class='bx bx-check-circle'></i> JUnit 5 · All Tests Passing</span>
+                            <code>mvn test -Dtest=visible.*</code>
+                            <div class="tdd-meter"><span class="tdd-meter-fill"></span></div>
+                            <small>Java 21 · Maven · JaCoCo · 12 Features</small>
+                        </div>
+                    </div>
+                    <div class="project-tag">Java 21 · JUnit 5 · Maven</div>
+                    <div class="layer">
+                        <h3>Temperature Converter &amp; TDD Suite</h3>
+                        <p>Java 21 project built with strict Test-Driven Development, JUnit 5, Maven, and JaCoCo coverage to prevent regressions across 12 features.</p>
+                        <div class="layer-links">
+                            <a href="https://github.com/krinall12/TemperatureConverterProject" target="_blank" rel="noopener noreferrer" title="GitHub Code" aria-label="Temperature Converter Repository"><i class='bx bxl-github'></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 5: Personal Portfolio -->
+                <article class="project tilt-card reveal-up" data-category="web" data-tilt>
+                    <div class="project-art art-portfolio">
+                        <div class="art-grid"></div>
+                        <div class="art-window">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="win-title">krinal.dev/server.js</span>
+                        </div>
+                        <div class="port-stage">
+                            <div class="port-pulse">
+                                <span>&lt;Krinal.dev/&gt;</span>
+                            </div>
+                            <div class="port-bars">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <small>Express · SQLite · Canvas FX</small>
+                        </div>
+                    </div>
+                    <div class="project-tag">HTML · CSS · JS · Node.js</div>
+                    <div class="layer">
+                        <h3>Personal Portfolio Website</h3>
+                        <p>Interactive portfolio built with HTML, CSS, JavaScript, and a Node.js/Express + SQLite backend, deployed cleanly via GitHub Pages.</p>
+                        <div class="layer-links">
+                            <a href="https://krinall12.github.io/Portfolio/" target="_blank" rel="noopener noreferrer" title="Live Site" aria-label="Portfolio Live Site"><i class='bx bx-link-external'></i></a>
+                            <a href="https://github.com/krinall12/Portfolio" target="_blank" rel="noopener noreferrer" title="GitHub Code" aria-label="Portfolio GitHub Repository"><i class='bx bxl-github'></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 6: Currency Converter Mobile App -->
+                <article class="project tilt-card reveal-up" data-category="mobile" data-tilt>
+                    <div class="project-art art-currency">
+                        <div class="art-grid"></div>
+                        <div class="art-window">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="win-title">MainActivity.java</span>
+                        </div>
+                        <div class="currency-stage">
+                            <div class="curr-pill"><span>USD</span> <strong>$100.00</strong></div>
+                            <div class="curr-swap"><i class='bx bx-refresh'></i></div>
+                            <div class="curr-pill accent"><span>CAD</span> <strong>$139.40</strong></div>
+                        </div>
+                    </div>
+                    <div class="project-tag">Android Studio · Java · APIs</div>
                     <div class="layer">
                         <h3>Currency Converter Mobile App</h3>
-                        <p>Developed an Android mobile application using Android Studio and Java for real-time currency conversion. 
-                            Integrated third-party APIs to fetch exchange rates and update conversions dynamically.</p>
+                        <p>Android mobile application built in Java with real-time third-party exchange rate API integration and clean mobile UX.</p>
+                        <div class="layer-links">
+                            <a href="https://github.com/krinall12" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub Profile"><i class='bx bxl-github'></i></a>
+                        </div>
                     </div>
-                </div>
-                <div class="project">
-                    <img src="book-website.webp" alt="Software Architecture & Design - Book Website">
+                </article>
+
+                <!-- Project 7: Book Website Architecture -->
+                <article class="project tilt-card reveal-up" data-category="web mobile" data-tilt>
+                    <div class="project-art art-uml">
+                        <div class="art-grid"></div>
+                        <div class="art-window">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="win-title">book-platform.uml</span>
+                        </div>
+                        <div class="uml-stage">
+                            <div class="uml-node"><i class='bx bx-laptop'></i><span>Storefront</span></div>
+                            <div class="uml-flow"></div>
+                            <div class="uml-node active"><i class='bx bx-layer'></i><span>Facade API</span></div>
+                            <div class="uml-flow"></div>
+                            <div class="uml-node"><i class='bx bx-book-open'></i><span>Catalog DB</span></div>
+                        </div>
+                    </div>
+                    <div class="project-tag">UML · Design Patterns</div>
                     <div class="layer">
-                        <h3>Software Architecture & Design - Book Website</h3>
-                        <p>Designed the software architecture for an online book-selling platform, focusing on scalability and maintainability. 
-                            Applied software design patterns and UML diagrams to model the system structure and interactions.</p>
+                        <h3>Software Architecture — Book Platform</h3>
+                        <p>Scalable architecture design for an online book-selling platform modeled using UML diagrams and software design patterns.</p>
+                        <div class="layer-links">
+                            <a href="https://github.com/krinall12" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="GitHub Profile"><i class='bx bxl-github'></i></a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
+    <!-- Contact Section -->
     <section class="contact" id="contact">
         <div class="container">
-            <h1 class="sub-title">Contact <span>Me</span></h1>
-            <div class="contact-form">
-                <form id="contactForm">
-                    <input type="text" id="name" placeholder="Your Name" required>
-                    <input type="email" id="email" placeholder="Your Email" required>
-                    <textarea id="messageText" placeholder="Your Message" required></textarea>
-                    <button type="submit" class="btn-box">Send Message</button>
-                </form><br>
-                <p id="responseMessage"></p>
+            <div class="section-heading reveal-up">
+                <span class="section-tag">GET IN TOUCH</span>
+                <h1 class="sub-title">Contact <span>Me</span></h1>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info reveal-left">
+                    <h3>Let's build something impactful together</h3>
+                    <p>I'm actively seeking co-op and summer opportunities in web development, cybersecurity, or technical/data analysis. Reach out anytime!</p>
+
+                    <div class="contact-cards">
+                        <div class="contact-mini">
+                            <i class='bx bx-envelope'></i>
+                            <div>
+                                <span>Email</span>
+                                <a href="mailto:khakhariakrinal1255@gmail.com">khakhariakrinal1255@gmail.com</a>
+                            </div>
+                            <button type="button" class="copy-btn" id="copyEmailBtn" title="Copy email" aria-label="Copy email address">
+                                <i class='bx bx-copy'></i>
+                            </button>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/krinal-khakharia/" target="_blank" rel="noopener noreferrer" class="contact-mini">
+                            <i class='bx bxl-linkedin-square'></i>
+                            <div>
+                                <span>LinkedIn</span>
+                                <strong>linkedin.com/in/krinal-khakharia</strong>
+                            </div>
+                            <i class='bx bx-link-external arrow'></i>
+                        </a>
+
+                        <a href="https://github.com/krinall12" target="_blank" rel="noopener noreferrer" class="contact-mini">
+                            <i class='bx bxl-github'></i>
+                            <div>
+                                <span>GitHub</span>
+                                <strong>github.com/krinall12</strong>
+                            </div>
+                            <i class='bx bx-link-external arrow'></i>
+                        </a>
+
+                        <div class="contact-mini">
+                            <i class='bx bx-map-pin'></i>
+                            <div>
+                                <span>Location</span>
+                                <strong>Kamloops, BC, Canada</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal-right">
+                    <form id="contactForm">
+                        <div class="input-group">
+                            <input type="text" id="name" placeholder=" " required>
+                            <label for="name">Your Name</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder=" " required>
+                            <label for="email">Your Email</label>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="messageText" placeholder=" " required></textarea>
+                            <label for="messageText">Your Message</label>
+                        </div>
+                        <button type="submit" class="btn-box magnetic">
+                            <span>Send Message</span>
+                            <i class='bx bx-send'></i>
+                        </button>
+                    </form>
+                    <p id="responseMessage" role="status" aria-live="polite"></p>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class='bx bx-up-arrow-alt'></i>
+    </button>
+
     <footer>
-        <p>&copy; 2025 Krinal Khakharia. All Rights Reserved.</p>
+        <p>&copy; <span id="year">2026</span> Krinal Khakharia. Crafted with motion &amp; code.</p>
     </footer>
 </body>
 </html>
