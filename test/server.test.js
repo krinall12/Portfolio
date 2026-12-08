@@ -75,6 +75,7 @@ test('contact API validates and persists messages in SQLite', { timeout: 15000 }
   assert.match(homepageHtml, /Krinal Khakharia \| Portfolio/);
   assert.doesNotMatch(homepageHtml, /profile pic/i);
   assert.match(homepageHtml, /Hand-Drawn Artifact/);
+  assert.match(homepageHtml, /acrobat\.adobe\.com\/gsuiteintegration/);
   assert.equal((homepageHtml.match(/<article class="project/g) || []).length, 7);
 
   const invalidResponse = await fetch(`${baseUrl}/api`, {
