@@ -315,52 +315,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // 12. Contact Form Submission
     const contactForm = document.getElementById("contactForm");
     if (contactForm) {
-        contactForm.addEventListener("submit", async (event) => {
+        contactForm.addEventListener("submit", (event) => {
             event.preventDefault();
 
             const name = document.getElementById("name").value.trim();
             const email = document.getElementById("email").value.trim();
             const message = document.getElementById("messageText").value.trim();
             const responseMessage = document.getElementById("responseMessage");
+            const subject = encodeURIComponent(`Portfolio message from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
 
-            if (!name || !email || !message) {
-                responseMessage.innerText = "All fields are required!";
-                responseMessage.style.color = "#ff6b6b";
-                return;
-            }
-
-            responseMessage.innerText = "Sending message...";
+            responseMessage.innerText = "Opening your email app...";
             responseMessage.style.color = "#00eeff";
-
-            const configuredApiUrl =
-                document.querySelector('meta[name="portfolio-api-url"]')?.content.trim();
-            const isLocalPreview = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
-            const apiUrl = configuredApiUrl || (
-                isLocalPreview && window.location.port !== "5000"
-                    ? `${window.location.protocol}//${window.location.hostname}:5000/api`
-                    : `${window.location.origin}/api`
-            );
-
-            try {
-                const response = await fetch(apiUrl, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ name, email, message })
-                });
-
-                const result = await response.json();
-                if (response.ok) {
-                    responseMessage.innerText = result.message || "Message saved successfully.";
-                    responseMessage.style.color = "#2ef2b8";
-                    contactForm.reset();
-                } else {
-                    responseMessage.innerText = result.error || "Failed to send message!";
-                    responseMessage.style.color = "#ff6b6b";
-                }
-            } catch (error) {
-                responseMessage.innerText = "Backend server offline — please email khakhariakrinal1255@gmail.com directly.";
-                responseMessage.style.color = "#ffd166";
-            }
+            window.location.href =
+                `mailto:khakhariakrinal1255@gmail.com?subject=${subject}&body=${body}`;
         });
     }
 });
