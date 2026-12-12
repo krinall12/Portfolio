@@ -311,24 +311,4 @@ document.addEventListener("DOMContentLoaded", () => {
     // 11. Dynamic Footer Year
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-    // 12. Contact Form Submission
-    const contactForm = document.getElementById("contactForm");
-    if (contactForm) {
-        contactForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            const name = document.getElementById("name").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const message = document.getElementById("messageText").value.trim();
-            const responseMessage = document.getElementById("responseMessage");
-            const subject = encodeURIComponent(`Portfolio message from ${name}`);
-            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-
-            responseMessage.innerText = "Opening your email app...";
-            responseMessage.style.color = "#00eeff";
-            window.location.href =
-                `mailto:khakhariakrinal1255@gmail.com?subject=${subject}&body=${body}`;
-        });
-    }
 });
